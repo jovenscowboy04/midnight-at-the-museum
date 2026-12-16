@@ -57,5 +57,3 @@ Render should redeploy if automatic deployment is enabled; otherwise use **Manua
 | Observability | Basic game interface | Agent event stream, scores, sanitized log export |
 | Tests | 7 | 34 |
 
-## AI-use disclosure
-ChatGPT assisted with code generation, architecture, test construction, UI and documentation. The student should run, inspect, validate and be prepared to explain the code and results; do not claim live provider or deployment tests until performed. This is a fictional, fixed-answer case: the local evidence weights are handcrafted and the evaluation is not a benchmark of general reasoning ability.
