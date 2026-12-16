@@ -1,0 +1,304 @@
+{
+  "result": {
+    "scenario": "round-limit",
+    "status": "stopped",
+    "rounds": 1,
+    "clues": 2,
+    "interviews": 1,
+    "elapsedMs": 1,
+    "correctVerdict": null,
+    "modelCalls": 0,
+    "modelSuccesses": 0,
+    "fallbacks": 0,
+    "toolCalls": 4,
+    "retries": 0,
+    "revisions": 1
+  },
+  "run": {
+    "status": "stopped",
+    "round": 1,
+    "maxRounds": 1,
+    "events": [
+      {
+        "seq": 1,
+        "round": 1,
+        "agent": "Detective",
+        "type": "decision",
+        "input": null,
+        "output": {
+          "source": "local expert policy",
+          "decision": {
+            "location": "gallery",
+            "suspect": "theo",
+            "question": "What happened to the camera blackout?"
+          }
+        }
+      },
+      {
+        "seq": 2,
+        "round": 1,
+        "agent": "Detective",
+        "type": "tool_result",
+        "input": {
+          "tool": "inspect_location",
+          "attempt": 1
+        },
+        "output": {
+          "location": "gallery",
+          "discovered": [
+            "frame",
+            "fibers"
+          ]
+        }
+      },
+      {
+        "seq": 3,
+        "round": 1,
+        "agent": "Detective",
+        "type": "tool_result",
+        "input": {
+          "tool": "interview_suspect",
+          "question": "What happened to the camera blackout?"
+        },
+        "output": {
+          "suspect": "theo",
+          "answer": "There was a brief feed interruption. Check the system logs in my office."
+        }
+      },
+      {
+        "seq": 4,
+        "round": 1,
+        "agent": "Detective",
+        "type": "handoff",
+        "input": null,
+        "output": {
+          "to": "Forensic",
+          "clues": [
+            "frame",
+            "fibers"
+          ]
+        }
+      },
+      {
+        "seq": 5,
+        "round": 1,
+        "agent": "Forensic",
+        "type": "tool_result",
+        "input": {
+          "tool": "cross_reference_evidence"
+        },
+        "output": {
+          "ranking": [
+            {
+              "id": "iris",
+              "name": "Iris Chen",
+              "score": 3,
+              "support": [
+                "frame",
+                "fibers"
+              ],
+              "counter": []
+            },
+            {
+              "id": "mara",
+              "name": "Mara Vale",
+              "score": 1,
+              "support": [
+                "frame"
+              ],
+              "counter": []
+            },
+            {
+              "id": "elena",
+              "name": "Elena Brooks",
+              "score": 0,
+              "support": [],
+              "counter": []
+            },
+            {
+              "id": "theo",
+              "name": "Theo Reed",
+              "score": 0,
+              "support": [],
+              "counter": []
+            },
+            {
+              "id": "victor",
+              "name": "Victor Shaw",
+              "score": 0,
+              "support": [],
+              "counter": []
+            }
+          ]
+        }
+      },
+      {
+        "seq": 6,
+        "round": 1,
+        "agent": "Forensic",
+        "type": "decision",
+        "input": null,
+        "output": {
+          "source": "local expert policy",
+          "decision": {
+            "findings": [
+              {
+                "suspect": "iris",
+                "evidence": [
+                  "frame",
+                  "fibers"
+                ]
+              },
+              {
+                "suspect": "mara",
+                "evidence": [
+                  "frame"
+                ]
+              }
+            ],
+            "summary": "Cross-reference collected evidence with access, timelines, physical traces and alibis."
+          }
+        }
+      },
+      {
+        "seq": 7,
+        "round": 1,
+        "agent": "Forensic",
+        "type": "handoff",
+        "input": null,
+        "output": {
+          "to": "Profiler",
+          "analysis": {
+            "findings": [
+              {
+                "suspect": "iris",
+                "evidence": [
+                  "frame",
+                  "fibers"
+                ]
+              },
+              {
+                "suspect": "mara",
+                "evidence": [
+                  "frame"
+                ]
+              }
+            ],
+            "summary": "Cross-reference collected evidence with access, timelines, physical traces and alibis."
+          }
+        }
+      },
+      {
+        "seq": 8,
+        "round": 1,
+        "agent": "Profiler",
+        "type": "decision",
+        "input": null,
+        "output": {
+          "source": "local expert policy",
+          "decision": {
+            "suspect": "iris",
+            "evidence": [
+              "frame",
+              "fibers"
+            ],
+            "reason": "Highest weighted support among collected clues; evidence score is not a probability."
+          }
+        }
+      },
+      {
+        "seq": 9,
+        "round": 1,
+        "agent": "Profiler",
+        "type": "handoff",
+        "input": null,
+        "output": {
+          "to": "Supervisor",
+          "proposal": {
+            "suspect": "iris",
+            "evidence": [
+              "frame",
+              "fibers"
+            ],
+            "reason": "Highest weighted support among collected clues; evidence score is not a probability."
+          }
+        }
+      },
+      {
+        "seq": 10,
+        "round": 1,
+        "agent": "Supervisor",
+        "type": "tool_result",
+        "input": {
+          "tool": "validate_evidence"
+        },
+        "output": {
+          "approved": false,
+          "missing": [
+            "Collect at least eight clues",
+            "Interview at least three different suspects",
+            "Resolve the leading hypothesis and score margin",
+            "Cite at least three collected supporting clues across two evidence categories"
+          ]
+        }
+      },
+      {
+        "seq": 11,
+        "round": 1,
+        "agent": "Supervisor",
+        "type": "decision",
+        "input": null,
+        "output": {
+          "source": "local expert policy",
+          "decision": {
+            "approve": false,
+            "nextLocation": "security",
+            "feedback": "Collect at least eight clues; Interview at least three different suspects; Resolve the leading hypothesis and score margin; Cite at least three collected supporting clues across two evidence categories"
+          }
+        }
+      },
+      {
+        "seq": 12,
+        "round": 1,
+        "agent": "Supervisor",
+        "type": "revision",
+        "input": null,
+        "output": {
+          "to": "Detective",
+          "nextLocation": "security",
+          "reason": "Collect at least eight clues | Interview at least three different suspects | Resolve the leading hypothesis and score margin | Cite at least three collected supporting clues across two evidence categories | Collect at least eight clues; Interview at least three different suspects; Resolve the leading hypothesis and score margin; Cite at least three collected supporting clues across two evidence categories"
+        }
+      },
+      {
+        "seq": 13,
+        "round": 1,
+        "agent": "Supervisor",
+        "type": "stop",
+        "input": null,
+        "output": {
+          "status": "stopped",
+          "reason": "Maximum rounds reached; human review required."
+        }
+      }
+    ],
+    "recommendation": null,
+    "feedback": {
+      "nextLocation": "security",
+      "reason": "Collect at least eight clues | Interview at least three different suspects | Resolve the leading hypothesis and score margin | Cite at least three collected supporting clues across two evidence categories | Collect at least eight clues; Interview at least three different suspects; Resolve the leading hypothesis and score margin; Cite at least three collected supporting clues across two evidence categories"
+    },
+    "stopReason": "Maximum rounds reached; human review required.",
+    "mode": "local expert agents",
+    "metrics": {
+      "modelCalls": 0,
+      "modelSuccesses": 0,
+      "fallbacks": 0,
+      "toolCalls": 4,
+      "retries": 0,
+      "revisions": 1
+    },
+    "options": {
+      "simulateToolFailure": false,
+      "simulateModelFailure": false
+    }
+  }
+}

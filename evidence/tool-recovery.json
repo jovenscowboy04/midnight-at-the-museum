@@ -1,0 +1,1320 @@
+{
+  "result": {
+    "scenario": "tool-recovery",
+    "status": "completed",
+    "rounds": 4,
+    "clues": 9,
+    "interviews": 4,
+    "elapsedMs": 3.4,
+    "correctVerdict": true,
+    "modelCalls": 0,
+    "modelSuccesses": 0,
+    "fallbacks": 0,
+    "toolCalls": 17,
+    "retries": 1,
+    "revisions": 3
+  },
+  "run": {
+    "status": "completed",
+    "round": 4,
+    "maxRounds": 6,
+    "events": [
+      {
+        "seq": 1,
+        "round": 1,
+        "agent": "Detective",
+        "type": "decision",
+        "input": null,
+        "output": {
+          "source": "local expert policy",
+          "decision": {
+            "location": "gallery",
+            "suspect": "theo",
+            "question": "What happened to the camera blackout?"
+          }
+        }
+      },
+      {
+        "seq": 2,
+        "round": 1,
+        "agent": "Detective",
+        "type": "tool_error",
+        "input": {
+          "tool": "inspect_location",
+          "attempt": 1
+        },
+        "output": {
+          "reason": "Simulated inspection failure"
+        }
+      },
+      {
+        "seq": 3,
+        "round": 1,
+        "agent": "Detective",
+        "type": "recovery",
+        "input": null,
+        "output": {
+          "strategy": "Retry inspection once"
+        }
+      },
+      {
+        "seq": 4,
+        "round": 1,
+        "agent": "Detective",
+        "type": "tool_result",
+        "input": {
+          "tool": "inspect_location",
+          "attempt": 2
+        },
+        "output": {
+          "location": "gallery",
+          "discovered": [
+            "frame",
+            "fibers"
+          ]
+        }
+      },
+      {
+        "seq": 5,
+        "round": 1,
+        "agent": "Detective",
+        "type": "tool_result",
+        "input": {
+          "tool": "interview_suspect",
+          "question": "What happened to the camera blackout?"
+        },
+        "output": {
+          "suspect": "theo",
+          "answer": "There was a brief feed interruption. Check the system logs in my office."
+        }
+      },
+      {
+        "seq": 6,
+        "round": 1,
+        "agent": "Detective",
+        "type": "handoff",
+        "input": null,
+        "output": {
+          "to": "Forensic",
+          "clues": [
+            "frame",
+            "fibers"
+          ]
+        }
+      },
+      {
+        "seq": 7,
+        "round": 1,
+        "agent": "Forensic",
+        "type": "tool_result",
+        "input": {
+          "tool": "cross_reference_evidence"
+        },
+        "output": {
+          "ranking": [
+            {
+              "id": "iris",
+              "name": "Iris Chen",
+              "score": 3,
+              "support": [
+                "frame",
+                "fibers"
+              ],
+              "counter": []
+            },
+            {
+              "id": "mara",
+              "name": "Mara Vale",
+              "score": 1,
+              "support": [
+                "frame"
+              ],
+              "counter": []
+            },
+            {
+              "id": "elena",
+              "name": "Elena Brooks",
+              "score": 0,
+              "support": [],
+              "counter": []
+            },
+            {
+              "id": "theo",
+              "name": "Theo Reed",
+              "score": 0,
+              "support": [],
+              "counter": []
+            },
+            {
+              "id": "victor",
+              "name": "Victor Shaw",
+              "score": 0,
+              "support": [],
+              "counter": []
+            }
+          ]
+        }
+      },
+      {
+        "seq": 8,
+        "round": 1,
+        "agent": "Forensic",
+        "type": "decision",
+        "input": null,
+        "output": {
+          "source": "local expert policy",
+          "decision": {
+            "findings": [
+              {
+                "suspect": "iris",
+                "evidence": [
+                  "frame",
+                  "fibers"
+                ]
+              },
+              {
+                "suspect": "mara",
+                "evidence": [
+                  "frame"
+                ]
+              }
+            ],
+            "summary": "Cross-reference collected evidence with access, timelines, physical traces and alibis."
+          }
+        }
+      },
+      {
+        "seq": 9,
+        "round": 1,
+        "agent": "Forensic",
+        "type": "handoff",
+        "input": null,
+        "output": {
+          "to": "Profiler",
+          "analysis": {
+            "findings": [
+              {
+                "suspect": "iris",
+                "evidence": [
+                  "frame",
+                  "fibers"
+                ]
+              },
+              {
+                "suspect": "mara",
+                "evidence": [
+                  "frame"
+                ]
+              }
+            ],
+            "summary": "Cross-reference collected evidence with access, timelines, physical traces and alibis."
+          }
+        }
+      },
+      {
+        "seq": 10,
+        "round": 1,
+        "agent": "Profiler",
+        "type": "decision",
+        "input": null,
+        "output": {
+          "source": "local expert policy",
+          "decision": {
+            "suspect": "iris",
+            "evidence": [
+              "frame",
+              "fibers"
+            ],
+            "reason": "Highest weighted support among collected clues; evidence score is not a probability."
+          }
+        }
+      },
+      {
+        "seq": 11,
+        "round": 1,
+        "agent": "Profiler",
+        "type": "handoff",
+        "input": null,
+        "output": {
+          "to": "Supervisor",
+          "proposal": {
+            "suspect": "iris",
+            "evidence": [
+              "frame",
+              "fibers"
+            ],
+            "reason": "Highest weighted support among collected clues; evidence score is not a probability."
+          }
+        }
+      },
+      {
+        "seq": 12,
+        "round": 1,
+        "agent": "Supervisor",
+        "type": "tool_result",
+        "input": {
+          "tool": "validate_evidence"
+        },
+        "output": {
+          "approved": false,
+          "missing": [
+            "Collect at least eight clues",
+            "Interview at least three different suspects",
+            "Resolve the leading hypothesis and score margin",
+            "Cite at least three collected supporting clues across two evidence categories"
+          ]
+        }
+      },
+      {
+        "seq": 13,
+        "round": 1,
+        "agent": "Supervisor",
+        "type": "decision",
+        "input": null,
+        "output": {
+          "source": "local expert policy",
+          "decision": {
+            "approve": false,
+            "nextLocation": "security",
+            "feedback": "Collect at least eight clues; Interview at least three different suspects; Resolve the leading hypothesis and score margin; Cite at least three collected supporting clues across two evidence categories"
+          }
+        }
+      },
+      {
+        "seq": 14,
+        "round": 1,
+        "agent": "Supervisor",
+        "type": "revision",
+        "input": null,
+        "output": {
+          "to": "Detective",
+          "nextLocation": "security",
+          "reason": "Collect at least eight clues | Interview at least three different suspects | Resolve the leading hypothesis and score margin | Cite at least three collected supporting clues across two evidence categories | Collect at least eight clues; Interview at least three different suspects; Resolve the leading hypothesis and score margin; Cite at least three collected supporting clues across two evidence categories"
+        }
+      },
+      {
+        "seq": 15,
+        "round": 2,
+        "agent": "Detective",
+        "type": "decision",
+        "input": null,
+        "output": {
+          "source": "local expert policy",
+          "decision": {
+            "location": "security",
+            "suspect": "iris",
+            "question": "Where were you at 9:17 PM?"
+          }
+        }
+      },
+      {
+        "seq": 16,
+        "round": 2,
+        "agent": "Detective",
+        "type": "tool_result",
+        "input": {
+          "tool": "inspect_location",
+          "attempt": 1
+        },
+        "output": {
+          "location": "security",
+          "discovered": [
+            "blackout",
+            "badge"
+          ]
+        }
+      },
+      {
+        "seq": 17,
+        "round": 2,
+        "agent": "Detective",
+        "type": "tool_result",
+        "input": {
+          "tool": "interview_suspect",
+          "question": "Where were you at 9:17 PM?"
+        },
+        "output": {
+          "suspect": "iris",
+          "answer": "Yes, I entered at 9:17, but only to check the humidity controls. I should have mentioned it earlier."
+        }
+      },
+      {
+        "seq": 18,
+        "round": 2,
+        "agent": "Detective",
+        "type": "handoff",
+        "input": null,
+        "output": {
+          "to": "Forensic",
+          "clues": [
+            "frame",
+            "fibers",
+            "blackout",
+            "badge"
+          ]
+        }
+      },
+      {
+        "seq": 19,
+        "round": 2,
+        "agent": "Forensic",
+        "type": "tool_result",
+        "input": {
+          "tool": "cross_reference_evidence"
+        },
+        "output": {
+          "ranking": [
+            {
+              "id": "iris",
+              "name": "Iris Chen",
+              "score": 7,
+              "support": [
+                "frame",
+                "fibers",
+                "badge"
+              ],
+              "counter": []
+            },
+            {
+              "id": "mara",
+              "name": "Mara Vale",
+              "score": 1,
+              "support": [
+                "frame"
+              ],
+              "counter": []
+            },
+            {
+              "id": "theo",
+              "name": "Theo Reed",
+              "score": 1,
+              "support": [
+                "blackout"
+              ],
+              "counter": []
+            },
+            {
+              "id": "elena",
+              "name": "Elena Brooks",
+              "score": 0,
+              "support": [],
+              "counter": []
+            },
+            {
+              "id": "victor",
+              "name": "Victor Shaw",
+              "score": 0,
+              "support": [],
+              "counter": []
+            }
+          ]
+        }
+      },
+      {
+        "seq": 20,
+        "round": 2,
+        "agent": "Forensic",
+        "type": "decision",
+        "input": null,
+        "output": {
+          "source": "local expert policy",
+          "decision": {
+            "findings": [
+              {
+                "suspect": "iris",
+                "evidence": [
+                  "frame",
+                  "fibers",
+                  "badge"
+                ]
+              },
+              {
+                "suspect": "mara",
+                "evidence": [
+                  "frame"
+                ]
+              },
+              {
+                "suspect": "theo",
+                "evidence": [
+                  "blackout"
+                ]
+              }
+            ],
+            "summary": "Cross-reference collected evidence with access, timelines, physical traces and alibis."
+          }
+        }
+      },
+      {
+        "seq": 21,
+        "round": 2,
+        "agent": "Forensic",
+        "type": "handoff",
+        "input": null,
+        "output": {
+          "to": "Profiler",
+          "analysis": {
+            "findings": [
+              {
+                "suspect": "iris",
+                "evidence": [
+                  "frame",
+                  "fibers",
+                  "badge"
+                ]
+              },
+              {
+                "suspect": "mara",
+                "evidence": [
+                  "frame"
+                ]
+              },
+              {
+                "suspect": "theo",
+                "evidence": [
+                  "blackout"
+                ]
+              }
+            ],
+            "summary": "Cross-reference collected evidence with access, timelines, physical traces and alibis."
+          }
+        }
+      },
+      {
+        "seq": 22,
+        "round": 2,
+        "agent": "Profiler",
+        "type": "decision",
+        "input": null,
+        "output": {
+          "source": "local expert policy",
+          "decision": {
+            "suspect": "iris",
+            "evidence": [
+              "frame",
+              "fibers",
+              "badge"
+            ],
+            "reason": "Highest weighted support among collected clues; evidence score is not a probability."
+          }
+        }
+      },
+      {
+        "seq": 23,
+        "round": 2,
+        "agent": "Profiler",
+        "type": "handoff",
+        "input": null,
+        "output": {
+          "to": "Supervisor",
+          "proposal": {
+            "suspect": "iris",
+            "evidence": [
+              "frame",
+              "fibers",
+              "badge"
+            ],
+            "reason": "Highest weighted support among collected clues; evidence score is not a probability."
+          }
+        }
+      },
+      {
+        "seq": 24,
+        "round": 2,
+        "agent": "Supervisor",
+        "type": "tool_result",
+        "input": {
+          "tool": "validate_evidence"
+        },
+        "output": {
+          "approved": false,
+          "missing": [
+            "Collect at least eight clues",
+            "Interview at least three different suspects"
+          ]
+        }
+      },
+      {
+        "seq": 25,
+        "round": 2,
+        "agent": "Supervisor",
+        "type": "decision",
+        "input": null,
+        "output": {
+          "source": "local expert policy",
+          "decision": {
+            "approve": false,
+            "nextLocation": "studio",
+            "feedback": "Collect at least eight clues; Interview at least three different suspects"
+          }
+        }
+      },
+      {
+        "seq": 26,
+        "round": 2,
+        "agent": "Supervisor",
+        "type": "revision",
+        "input": null,
+        "output": {
+          "to": "Detective",
+          "nextLocation": "studio",
+          "reason": "Collect at least eight clues | Interview at least three different suspects | Collect at least eight clues; Interview at least three different suspects"
+        }
+      },
+      {
+        "seq": 27,
+        "round": 3,
+        "agent": "Detective",
+        "type": "decision",
+        "input": null,
+        "output": {
+          "source": "local expert policy",
+          "decision": {
+            "location": "studio",
+            "suspect": "mara",
+            "question": "What is your alibi during the gala?"
+          }
+        }
+      },
+      {
+        "seq": 28,
+        "round": 3,
+        "agent": "Detective",
+        "type": "tool_result",
+        "input": {
+          "tool": "inspect_location",
+          "attempt": 1
+        },
+        "output": {
+          "location": "studio",
+          "discovered": [
+            "varnish",
+            "crate"
+          ]
+        }
+      },
+      {
+        "seq": 29,
+        "round": 3,
+        "agent": "Detective",
+        "type": "tool_result",
+        "input": {
+          "tool": "interview_suspect",
+          "question": "What is your alibi during the gala?"
+        },
+        "output": {
+          "suspect": "mara",
+          "answer": "I was at the atrium reception from nine until nearly ten. At least a dozen donors saw me there."
+        }
+      },
+      {
+        "seq": 30,
+        "round": 3,
+        "agent": "Detective",
+        "type": "handoff",
+        "input": null,
+        "output": {
+          "to": "Forensic",
+          "clues": [
+            "frame",
+            "fibers",
+            "blackout",
+            "badge",
+            "varnish",
+            "crate"
+          ]
+        }
+      },
+      {
+        "seq": 31,
+        "round": 3,
+        "agent": "Forensic",
+        "type": "tool_result",
+        "input": {
+          "tool": "cross_reference_evidence"
+        },
+        "output": {
+          "ranking": [
+            {
+              "id": "iris",
+              "name": "Iris Chen",
+              "score": 12,
+              "support": [
+                "frame",
+                "fibers",
+                "badge",
+                "varnish",
+                "crate"
+              ],
+              "counter": []
+            },
+            {
+              "id": "mara",
+              "name": "Mara Vale",
+              "score": 1,
+              "support": [
+                "frame"
+              ],
+              "counter": []
+            },
+            {
+              "id": "theo",
+              "name": "Theo Reed",
+              "score": 1,
+              "support": [
+                "blackout"
+              ],
+              "counter": []
+            },
+            {
+              "id": "elena",
+              "name": "Elena Brooks",
+              "score": 0,
+              "support": [],
+              "counter": []
+            },
+            {
+              "id": "victor",
+              "name": "Victor Shaw",
+              "score": 0,
+              "support": [],
+              "counter": []
+            }
+          ]
+        }
+      },
+      {
+        "seq": 32,
+        "round": 3,
+        "agent": "Forensic",
+        "type": "decision",
+        "input": null,
+        "output": {
+          "source": "local expert policy",
+          "decision": {
+            "findings": [
+              {
+                "suspect": "iris",
+                "evidence": [
+                  "frame",
+                  "fibers",
+                  "badge",
+                  "varnish",
+                  "crate"
+                ]
+              },
+              {
+                "suspect": "mara",
+                "evidence": [
+                  "frame"
+                ]
+              },
+              {
+                "suspect": "theo",
+                "evidence": [
+                  "blackout"
+                ]
+              }
+            ],
+            "summary": "Cross-reference collected evidence with access, timelines, physical traces and alibis."
+          }
+        }
+      },
+      {
+        "seq": 33,
+        "round": 3,
+        "agent": "Forensic",
+        "type": "handoff",
+        "input": null,
+        "output": {
+          "to": "Profiler",
+          "analysis": {
+            "findings": [
+              {
+                "suspect": "iris",
+                "evidence": [
+                  "frame",
+                  "fibers",
+                  "badge",
+                  "varnish",
+                  "crate"
+                ]
+              },
+              {
+                "suspect": "mara",
+                "evidence": [
+                  "frame"
+                ]
+              },
+              {
+                "suspect": "theo",
+                "evidence": [
+                  "blackout"
+                ]
+              }
+            ],
+            "summary": "Cross-reference collected evidence with access, timelines, physical traces and alibis."
+          }
+        }
+      },
+      {
+        "seq": 34,
+        "round": 3,
+        "agent": "Profiler",
+        "type": "decision",
+        "input": null,
+        "output": {
+          "source": "local expert policy",
+          "decision": {
+            "suspect": "iris",
+            "evidence": [
+              "frame",
+              "fibers",
+              "badge",
+              "varnish",
+              "crate"
+            ],
+            "reason": "Highest weighted support among collected clues; evidence score is not a probability."
+          }
+        }
+      },
+      {
+        "seq": 35,
+        "round": 3,
+        "agent": "Profiler",
+        "type": "handoff",
+        "input": null,
+        "output": {
+          "to": "Supervisor",
+          "proposal": {
+            "suspect": "iris",
+            "evidence": [
+              "frame",
+              "fibers",
+              "badge",
+              "varnish",
+              "crate"
+            ],
+            "reason": "Highest weighted support among collected clues; evidence score is not a probability."
+          }
+        }
+      },
+      {
+        "seq": 36,
+        "round": 3,
+        "agent": "Supervisor",
+        "type": "tool_result",
+        "input": {
+          "tool": "validate_evidence"
+        },
+        "output": {
+          "approved": false,
+          "missing": [
+            "Collect at least eight clues"
+          ]
+        }
+      },
+      {
+        "seq": 37,
+        "round": 3,
+        "agent": "Supervisor",
+        "type": "decision",
+        "input": null,
+        "output": {
+          "source": "local expert policy",
+          "decision": {
+            "approve": false,
+            "nextLocation": "atrium",
+            "feedback": "Collect at least eight clues"
+          }
+        }
+      },
+      {
+        "seq": 38,
+        "round": 3,
+        "agent": "Supervisor",
+        "type": "revision",
+        "input": null,
+        "output": {
+          "to": "Detective",
+          "nextLocation": "atrium",
+          "reason": "Collect at least eight clues | Collect at least eight clues"
+        }
+      },
+      {
+        "seq": 39,
+        "round": 4,
+        "agent": "Detective",
+        "type": "decision",
+        "input": null,
+        "output": {
+          "source": "local expert policy",
+          "decision": {
+            "location": "atrium",
+            "suspect": "victor",
+            "question": "What is your alibi during the gala?"
+          }
+        }
+      },
+      {
+        "seq": 40,
+        "round": 4,
+        "agent": "Detective",
+        "type": "tool_result",
+        "input": {
+          "tool": "inspect_location",
+          "attempt": 1
+        },
+        "output": {
+          "location": "atrium",
+          "discovered": [
+            "guestbook",
+            "offer",
+            "stagephoto"
+          ]
+        }
+      },
+      {
+        "seq": 41,
+        "round": 4,
+        "agent": "Detective",
+        "type": "tool_result",
+        "input": {
+          "tool": "interview_suspect",
+          "question": "What is your alibi during the gala?"
+        },
+        "output": {
+          "suspect": "victor",
+          "answer": "I was near the stage with Elena when the gala announcements began."
+        }
+      },
+      {
+        "seq": 42,
+        "round": 4,
+        "agent": "Detective",
+        "type": "handoff",
+        "input": null,
+        "output": {
+          "to": "Forensic",
+          "clues": [
+            "frame",
+            "fibers",
+            "blackout",
+            "badge",
+            "varnish",
+            "crate",
+            "guestbook",
+            "offer",
+            "stagephoto"
+          ]
+        }
+      },
+      {
+        "seq": 43,
+        "round": 4,
+        "agent": "Forensic",
+        "type": "tool_result",
+        "input": {
+          "tool": "cross_reference_evidence"
+        },
+        "output": {
+          "ranking": [
+            {
+              "id": "iris",
+              "name": "Iris Chen",
+              "score": 12,
+              "support": [
+                "frame",
+                "fibers",
+                "badge",
+                "varnish",
+                "crate"
+              ],
+              "counter": []
+            },
+            {
+              "id": "theo",
+              "name": "Theo Reed",
+              "score": 1,
+              "support": [
+                "blackout"
+              ],
+              "counter": []
+            },
+            {
+              "id": "victor",
+              "name": "Victor Shaw",
+              "score": -2,
+              "support": [
+                "offer"
+              ],
+              "counter": [
+                "stagephoto"
+              ]
+            },
+            {
+              "id": "mara",
+              "name": "Mara Vale",
+              "score": -3,
+              "support": [
+                "frame"
+              ],
+              "counter": [
+                "guestbook"
+              ]
+            },
+            {
+              "id": "elena",
+              "name": "Elena Brooks",
+              "score": -4,
+              "support": [],
+              "counter": [
+                "stagephoto"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "seq": 44,
+        "round": 4,
+        "agent": "Forensic",
+        "type": "decision",
+        "input": null,
+        "output": {
+          "source": "local expert policy",
+          "decision": {
+            "findings": [
+              {
+                "suspect": "iris",
+                "evidence": [
+                  "frame",
+                  "fibers",
+                  "badge",
+                  "varnish",
+                  "crate"
+                ]
+              },
+              {
+                "suspect": "theo",
+                "evidence": [
+                  "blackout"
+                ]
+              },
+              {
+                "suspect": "victor",
+                "evidence": [
+                  "offer",
+                  "stagephoto"
+                ]
+              },
+              {
+                "suspect": "mara",
+                "evidence": [
+                  "frame",
+                  "guestbook"
+                ]
+              },
+              {
+                "suspect": "elena",
+                "evidence": [
+                  "stagephoto"
+                ]
+              }
+            ],
+            "summary": "Cross-reference collected evidence with access, timelines, physical traces and alibis."
+          }
+        }
+      },
+      {
+        "seq": 45,
+        "round": 4,
+        "agent": "Forensic",
+        "type": "handoff",
+        "input": null,
+        "output": {
+          "to": "Profiler",
+          "analysis": {
+            "findings": [
+              {
+                "suspect": "iris",
+                "evidence": [
+                  "frame",
+                  "fibers",
+                  "badge",
+                  "varnish",
+                  "crate"
+                ]
+              },
+              {
+                "suspect": "theo",
+                "evidence": [
+                  "blackout"
+                ]
+              },
+              {
+                "suspect": "victor",
+                "evidence": [
+                  "offer",
+                  "stagephoto"
+                ]
+              },
+              {
+                "suspect": "mara",
+                "evidence": [
+                  "frame",
+                  "guestbook"
+                ]
+              },
+              {
+                "suspect": "elena",
+                "evidence": [
+                  "stagephoto"
+                ]
+              }
+            ],
+            "summary": "Cross-reference collected evidence with access, timelines, physical traces and alibis."
+          }
+        }
+      },
+      {
+        "seq": 46,
+        "round": 4,
+        "agent": "Profiler",
+        "type": "decision",
+        "input": null,
+        "output": {
+          "source": "local expert policy",
+          "decision": {
+            "suspect": "iris",
+            "evidence": [
+              "frame",
+              "fibers",
+              "badge",
+              "varnish",
+              "crate"
+            ],
+            "reason": "Highest weighted support among collected clues; evidence score is not a probability."
+          }
+        }
+      },
+      {
+        "seq": 47,
+        "round": 4,
+        "agent": "Profiler",
+        "type": "handoff",
+        "input": null,
+        "output": {
+          "to": "Supervisor",
+          "proposal": {
+            "suspect": "iris",
+            "evidence": [
+              "frame",
+              "fibers",
+              "badge",
+              "varnish",
+              "crate"
+            ],
+            "reason": "Highest weighted support among collected clues; evidence score is not a probability."
+          }
+        }
+      },
+      {
+        "seq": 48,
+        "round": 4,
+        "agent": "Supervisor",
+        "type": "tool_result",
+        "input": {
+          "tool": "validate_evidence"
+        },
+        "output": {
+          "approved": true,
+          "missing": []
+        }
+      },
+      {
+        "seq": 49,
+        "round": 4,
+        "agent": "Supervisor",
+        "type": "decision",
+        "input": null,
+        "output": {
+          "source": "local expert policy",
+          "decision": {
+            "approve": true,
+            "nextLocation": "loading",
+            "feedback": "Evidence threshold and independent categories satisfied."
+          }
+        }
+      },
+      {
+        "seq": 50,
+        "round": 4,
+        "agent": "Supervisor",
+        "type": "approved",
+        "input": null,
+        "output": {
+          "suspect": "iris",
+          "evidence": [
+            "frame",
+            "fibers",
+            "badge",
+            "varnish",
+            "crate"
+          ],
+          "reason": "Highest weighted support among collected clues; evidence score is not a probability.",
+          "ranking": [
+            {
+              "id": "iris",
+              "name": "Iris Chen",
+              "score": 12,
+              "support": [
+                "frame",
+                "fibers",
+                "badge",
+                "varnish",
+                "crate"
+              ],
+              "counter": []
+            },
+            {
+              "id": "theo",
+              "name": "Theo Reed",
+              "score": 1,
+              "support": [
+                "blackout"
+              ],
+              "counter": []
+            },
+            {
+              "id": "victor",
+              "name": "Victor Shaw",
+              "score": -2,
+              "support": [
+                "offer"
+              ],
+              "counter": [
+                "stagephoto"
+              ]
+            },
+            {
+              "id": "mara",
+              "name": "Mara Vale",
+              "score": -3,
+              "support": [
+                "frame"
+              ],
+              "counter": [
+                "guestbook"
+              ]
+            },
+            {
+              "id": "elena",
+              "name": "Elena Brooks",
+              "score": -4,
+              "support": [],
+              "counter": [
+                "stagephoto"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "seq": 51,
+        "round": 4,
+        "agent": "Supervisor",
+        "type": "stop",
+        "input": null,
+        "output": {
+          "status": "completed",
+          "reason": "Supervisor approved evidence. Player retains final verdict."
+        }
+      }
+    ],
+    "recommendation": {
+      "suspect": "iris",
+      "evidence": [
+        "frame",
+        "fibers",
+        "badge",
+        "varnish",
+        "crate"
+      ],
+      "reason": "Highest weighted support among collected clues; evidence score is not a probability.",
+      "ranking": [
+        {
+          "id": "iris",
+          "name": "Iris Chen",
+          "score": 12,
+          "support": [
+            "frame",
+            "fibers",
+            "badge",
+            "varnish",
+            "crate"
+          ],
+          "counter": []
+        },
+        {
+          "id": "theo",
+          "name": "Theo Reed",
+          "score": 1,
+          "support": [
+            "blackout"
+          ],
+          "counter": []
+        },
+        {
+          "id": "victor",
+          "name": "Victor Shaw",
+          "score": -2,
+          "support": [
+            "offer"
+          ],
+          "counter": [
+            "stagephoto"
+          ]
+        },
+        {
+          "id": "mara",
+          "name": "Mara Vale",
+          "score": -3,
+          "support": [
+            "frame"
+          ],
+          "counter": [
+            "guestbook"
+          ]
+        },
+        {
+          "id": "elena",
+          "name": "Elena Brooks",
+          "score": -4,
+          "support": [],
+          "counter": [
+            "stagephoto"
+          ]
+        }
+      ]
+    },
+    "feedback": {
+      "nextLocation": "atrium",
+      "reason": "Collect at least eight clues | Collect at least eight clues"
+    },
+    "stopReason": "Supervisor approved evidence. Player retains final verdict.",
+    "mode": "local expert agents",
+    "metrics": {
+      "modelCalls": 0,
+      "modelSuccesses": 0,
+      "fallbacks": 0,
+      "toolCalls": 17,
+      "retries": 1,
+      "revisions": 3
+    },
+    "options": {
+      "simulateToolFailure": true,
+      "simulateModelFailure": false
+    }
+  }
+}

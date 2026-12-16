@@ -1,0 +1,62 @@
+[
+  {
+    "scenario": "normal",
+    "status": "completed",
+    "rounds": 4,
+    "clues": 9,
+    "interviews": 4,
+    "elapsedMs": 79.94,
+    "correctVerdict": true,
+    "modelCalls": 0,
+    "modelSuccesses": 0,
+    "fallbacks": 0,
+    "toolCalls": 16,
+    "retries": 0,
+    "revisions": 3
+  },
+  {
+    "scenario": "tool-recovery",
+    "status": "completed",
+    "rounds": 4,
+    "clues": 9,
+    "interviews": 4,
+    "elapsedMs": 3.4,
+    "correctVerdict": true,
+    "modelCalls": 0,
+    "modelSuccesses": 0,
+    "fallbacks": 0,
+    "toolCalls": 17,
+    "retries": 1,
+    "revisions": 3
+  },
+  {
+    "scenario": "model-recovery",
+    "status": "completed",
+    "rounds": 4,
+    "clues": 9,
+    "interviews": 4,
+    "elapsedMs": 0.78,
+    "correctVerdict": true,
+    "modelCalls": 16,
+    "modelSuccesses": 0,
+    "fallbacks": 16,
+    "toolCalls": 16,
+    "retries": 0,
+    "revisions": 3
+  },
+  {
+    "scenario": "round-limit",
+    "status": "stopped",
+    "rounds": 1,
+    "clues": 2,
+    "interviews": 1,
+    "elapsedMs": 1,
+    "correctVerdict": null,
+    "modelCalls": 0,
+    "modelSuccesses": 0,
+    "fallbacks": 0,
+    "toolCalls": 4,
+    "retries": 0,
+    "revisions": 1
+  }
+]

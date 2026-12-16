@@ -1,0 +1,218 @@
+
+> midnight-at-the-museum@2.0.0 test
+> node --test
+
+TAP version 13
+# Subtest: Expanded case has five suspects, six locations and fifteen clues
+ok 1 - Expanded case has five suspects, six locations and fifteen clues
+  ---
+  duration_ms: 6.733992
+  type: 'test'
+  ...
+# Subtest: All clue IDs are unique and valid locations
+ok 2 - All clue IDs are unique and valid locations
+  ---
+  duration_ms: 6.188655
+  type: 'test'
+  ...
+# Subtest: Both added suspects can answer questions
+ok 3 - Both added suspects can answer questions
+  ---
+  duration_ms: 1.798668
+  type: 'test'
+  ...
+# Subtest: Invalid location never changes state
+ok 4 - Invalid location never changes state
+  ---
+  duration_ms: 1.331076
+  type: 'test'
+  ...
+# Subtest: Uncollected evidence contributes zero scores
+ok 5 - Uncollected evidence contributes zero scores
+  ---
+  duration_ms: 19.783638
+  type: 'test'
+  ...
+# Subtest: Collected alibi reduces suspicion
+ok 6 - Collected alibi reduces suspicion
+  ---
+  duration_ms: 2.595856
+  type: 'test'
+  ...
+# Subtest: Default detective follows valid supervisor feedback
+ok 7 - Default detective follows valid supervisor feedback
+  ---
+  duration_ms: 0.356679
+  type: 'test'
+  ...
+# Subtest: Autonomous run changes gameplay state
+ok 8 - Autonomous run changes gameplay state
+  ---
+  duration_ms: 10.242542
+  type: 'test'
+  ...
+# Subtest: All four agents produce decisions and handoffs
+ok 9 - All four agents produce decisions and handoffs
+  ---
+  duration_ms: 11.391745
+  type: 'test'
+  ...
+# Subtest: First round is revised; final review approves
+ok 10 - First round is revised; final review approves
+  ---
+  duration_ms: 4.289743
+  type: 'test'
+  ...
+# Subtest: Agent selects grounded Iris recommendation
+ok 11 - Agent selects grounded Iris recommendation
+  ---
+  duration_ms: 11.55554
+  type: 'test'
+  ...
+# Subtest: Player retains final verdict and can solve
+ok 12 - Player retains final verdict and can solve
+  ---
+  duration_ms: 1.361409
+  type: 'test'
+  ...
+# Subtest: Supervisor rejects fabricated clue IDs
+ok 13 - Supervisor rejects fabricated clue IDs
+  ---
+  duration_ms: 1.162466
+  type: 'test'
+  ...
+# Subtest: Supervisor rejects unsupported suspect
+ok 14 - Supervisor rejects unsupported suspect
+  ---
+  duration_ms: 0.496864
+  type: 'test'
+  ...
+# Subtest: Maximum round limit stops incomplete investigation
+ok 15 - Maximum round limit stops incomplete investigation
+  ---
+  duration_ms: 5.904126
+  type: 'test'
+  ...
+# Subtest: Injected inspection failure retries exactly once
+ok 16 - Injected inspection failure retries exactly once
+  ---
+  duration_ms: 0.973599
+  type: 'test'
+  ...
+# Subtest: Simulated model failure uses local decisions
+ok 17 - Simulated model failure uses local decisions
+  ---
+  duration_ms: 1.609455
+  type: 'test'
+  ...
+# Subtest: Provider HTTP error uses local recovery without leaking credentials
+ok 18 - Provider HTTP error uses local recovery without leaking credentials
+  ---
+  duration_ms: 2.34774
+  type: 'test'
+  ...
+# Subtest: Invalid provider JSON decision is rejected
+ok 19 - Invalid provider JSON decision is rejected
+  ---
+  duration_ms: 2.640914
+  type: 'test'
+  ...
+# Subtest: Valid model detective decision executes selected location (mock provider)
+ok 20 - Valid model detective decision executes selected location (mock provider)
+  ---
+  duration_ms: 7.99639
+  type: 'test'
+  ...
+# Subtest: No-progress rule stops without infinite looping
+ok 21 - No-progress rule stops without infinite looping
+  ---
+  duration_ms: 2.802491
+  type: 'test'
+  ...
+# Subtest: Logs contain consecutive event sequence and terminal stop
+ok 22 - Logs contain consecutive event sequence and terminal stop
+  ---
+  duration_ms: 1.135915
+  type: 'test'
+  ...
+# Subtest: Starts with empty clues
+ok 23 - Starts with empty clues
+  ---
+  duration_ms: 1.079009
+  type: 'test'
+  ...
+# Subtest: Inspecting a room reveals exactly two clues without duplicating
+ok 24 - Inspecting a room reveals exactly two clues without duplicating
+  ---
+  duration_ms: 0.718549
+  type: 'test'
+  ...
+# Subtest: Cannot accuse before gathering three clues
+ok 25 - Cannot accuse before gathering three clues
+  ---
+  duration_ms: 0.772091
+  type: 'test'
+  ...
+# Subtest: Incorrect accusation does not end the game
+ok 26 - Incorrect accusation does not end the game
+  ---
+  duration_ms: 0.301602
+  type: 'test'
+  ...
+# Subtest: Correct accusation ends the game and awards score
+ok 27 - Correct accusation ends the game and awards score
+  ---
+  duration_ms: 0.743378
+  type: 'test'
+  ...
+# Subtest: Hint moves player to first unvisited location
+ok 28 - Hint moves player to first unvisited location
+  ---
+  duration_ms: 0.494924
+  type: 'test'
+  ...
+# Subtest: Scripted conversation responds to camera question
+ok 29 - Scripted conversation responds to camera question
+  ---
+  duration_ms: 1.34374
+  type: 'test'
+  ...
+# Subtest: HTTP serves original interface plus agent controls
+ok 30 - HTTP serves original interface plus agent controls
+  ---
+  duration_ms: 400.544243
+  type: 'test'
+  ...
+# Subtest: HTTP requires valid session
+ok 31 - HTTP requires valid session
+  ---
+  duration_ms: 131.881439
+  type: 'test'
+  ...
+# Subtest: HTTP rejects bad input and invalid round limit
+ok 32 - HTTP rejects bad input and invalid round limit
+  ---
+  duration_ms: 156.193482
+  type: 'test'
+  ...
+# Subtest: HTTP agent start, state, log and player verdict
+ok 33 - HTTP agent start, state, log and player verdict
+  ---
+  duration_ms: 217.17724
+  type: 'test'
+  ...
+# Subtest: HTTP prevents repeat model runs and isolates new sessions
+ok 34 - HTTP prevents repeat model runs and isolates new sessions
+  ---
+  duration_ms: 91.038861
+  type: 'test'
+  ...
+1..34
+# tests 34
+# suites 0
+# pass 34
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1693.154205
